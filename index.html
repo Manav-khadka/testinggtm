@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Taking you to the app…</title>
+  <meta name="robots" content="noindex" />
+
+  <!-- Google Tag Manager -->
+  <script>
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-P6M3VML2');
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    .hide { display:none; }
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P6M3VML2"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <p>Taking you to the right store…</p>
+  <div id="fallback" class="hide">
+    <p>If nothing happens, choose:</p>
+    <p>
+      <a id="playLink" href="#" rel="nofollow">Google Play</a> |
+      <a id="iosLink" href="#" rel="nofollow">App Store</a>
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      const PLAY_URL = "https://play.google.com/store/apps/details?id=com.yourapp"; // replace
+      const APPSTORE_URL = "https://apps.apple.com/app/idXXXXXXXXX"; // replace
+      const WEBSITE_FALLBACK = "https://yourwebsite.com"; // optional
+
+      const params = new URLSearchParams(location.search);
+      const influencer = (params.get('src') || 'unknown').toLowerCase();
+
+      const ua = navigator.userAgent || "";
+      const isAndroid = /android/i.test(ua);
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+      const dest = isAndroid ? PLAY_URL : (isIOS ? APPSTORE_URL : WEBSITE_FALLBACK);
+      const device = isAndroid ? 'android' : (isIOS ? 'ios' : 'other');
+      const destName = dest.includes('play.google') ? 'play' : (dest.includes('apps.apple') ? 'appstore' : 'web');
+
+      // Show fallback
+      document.getElementById('playLink').href = PLAY_URL;
+      document.getElementById('iosLink').href = APPSTORE_URL;
+      document.getElementById('fallback').classList.remove('hide');
+
+      // Push event to GTM dataLayer
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'influencer_redirect',
+        influencer: influencer,
+        device: device,
+        destination: destName
+      });
+
+      // Redirect after short delay (so GTM can fire)
+      setTimeout(() => { window.location.href = dest; }, 800);
+    })();
+  </script>
+</body>
+</html>
